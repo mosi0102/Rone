@@ -32,6 +32,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/settlements', [FinanceController::class, 'settlements'])->name('settlements.index');
     Route::get('/chats', [ChatController::class, 'index'])->name('chats.index');
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
+    Route::post('/settings/map', [SettingsController::class, 'map'])->name('settings.map');
     Route::get('/catalog', [ContentController::class, 'catalog'])->name('catalog.index');
     Route::get('/content', [ContentController::class, 'pages'])->name('content.index');
     Route::get('/logs', [ContentController::class, 'logs'])->name('logs.index');

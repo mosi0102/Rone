@@ -6,7 +6,7 @@
 .pf-st-ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--bg); }
 .pf-st-ic svg { width: 22px; height: 22px; }
 .is-warn { background: var(--warn-soft); border-color: #f6d98a; } .is-warn .pf-st-ic { background: #fff; color: var(--accent-hover); }
-.is-info { background: var(--info-soft); border-color: #b9d1f7; } .is-info .pf-st-ic { background: #fff; color: var(--info); }
+.is-info { background: var(--info-soft); border-color: #d6d7da; } .is-info .pf-st-ic { background: #fff; color: var(--info); }
 .is-ok { background: var(--success-soft); border-color: #a8e3bb; } .is-ok .pf-st-ic { background: #fff; color: var(--success); }
 .is-bad { background: var(--danger-soft); border-color: #f5b5b5; } .is-bad .pf-st-ic { background: #fff; color: var(--danger); }
 .pf-need { display: flex; gap: 8px; align-items: center; margin: 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--primary-soft); color: var(--primary-ink); font-size: 13.5px; font-weight: 600; }
@@ -21,7 +21,7 @@
 .pf-iban span { display: grid; place-items: center; padding: 0 12px; border: 1px solid var(--line); border-inline-end: 0; border-radius: var(--r-sm) 0 0 var(--r-sm); background: var(--bg); font-weight: 800; color: var(--ink-2); }
 .pf-iban .form-control { border-radius: 0 var(--r-sm) var(--r-sm) 0; }
 /* آپلود مدرک */
-.pf-drop { display: grid; justify-items: center; gap: 4px; padding: 20px 12px; border: 2px dashed #c3cde3; border-radius: var(--r-md); background: var(--bg); text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
+.pf-drop { display: grid; justify-items: center; gap: 4px; padding: 20px 12px; border: 2px dashed #d0d2d6; border-radius: var(--r-md); background: var(--bg); text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
 .pf-drop:hover, .pf-drop:focus-visible { border-color: var(--primary); background: var(--primary-soft); outline: 0; }
 .pf-drop b { font-size: 14px; } .pf-drop small { color: var(--muted); font-size: 12.5px; }
 .pf-drop-ic { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--primary); }
@@ -50,12 +50,12 @@
 .ac-list a:last-child { border-bottom: 0; } .ac-list a:hover { background: var(--bg); }
 .ac-list em { font-style: normal; min-width: 20px; padding: 0 6px; border-radius: var(--r-pill); background: var(--accent); color: #fff; font-size: 12px; text-align: center; line-height: 20px; }
 .ac-sec { margin: 6px 0 -6px; font-size: 15px; font-weight: 800; color: var(--ink-2); }
-.ac-join { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: var(--r-lg); border: 1px dashed #c3cde3; color: var(--primary); text-decoration: none; }
+.ac-join { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: var(--r-lg); border: 1px dashed #d0d2d6; color: var(--primary); text-decoration: none; }
 .ac-join b { display: block; } .ac-join small { color: var(--muted); }
 @media (min-width: 992px) { .pf-prev img { height: 200px; } }
 
 .ac-wallet span, .ac-wallet .btn { white-space: nowrap; }
-.pf .form-control::placeholder { color: #aab3c8; }
+.pf .form-control::placeholder { color: #b5b7bd; }
 
 /* کیف پول */
 .wl-hero { padding: 18px 16px; border-radius: var(--r-lg); background: linear-gradient(135deg, var(--primary), var(--primary-ink)); color: #fff; display: grid; gap: 6px; }

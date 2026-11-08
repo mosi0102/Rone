@@ -8,7 +8,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#1b4d9e">
+  <meta name="theme-color" content="#1c1f24">
   <title>@yield('title') | {{ config('app.name') }}</title>
   <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('icons/icon-192.png') }}">
   <link rel="preload" href="{{ asset('fonts/Vazirmatn-Variable.woff2') }}" as="font" type="font/woff2" crossorigin>

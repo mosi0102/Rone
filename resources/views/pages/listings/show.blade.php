@@ -5,7 +5,7 @@
 @section('page_subtitle', $property->agency['name'])
 @section('back', route('listings.index'))
 @section('body_class', 'no-bottom-nav has-sticky-cta')
-<x-map-assets />
+@if($mapEnabled)<x-map-assets />@endif
 
 @php
   $map = array_combine(['0','1','2','3','4','5','6','7','8','9'], ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹']);
@@ -57,7 +57,7 @@
     </div>
 
     {{-- موقعیت و آدرس --}}
-    @if(!empty($property->lat))
+    @if($mapEnabled && !empty($property->lat))
       <section class="cd-map" aria-labelledby="mapTitle">
         <x-section-head title="موقعیت روی نقشه" :href="route('listings.map', ['category' => $property->category, 'city' => $property->city])" more="آگهی‌های اطراف" />
         <div class="cd-map-canvas" data-map-show data-lat="{{ $property->lat }}" data-lng="{{ $property->lng }}" role="img" aria-label="موقعیت ملک روی نقشه"></div>

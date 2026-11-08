@@ -1,6 +1,6 @@
 /* radar.css — رادار خودرو (کاربر + نمایشگاه‌دار) */
 [hidden] { display: none !important; }
-.rd-hero { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: var(--r-lg); background: linear-gradient(135deg, var(--primary) 0%, #2a63c2 100%); color: #fff; }
+.rd-hero { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: var(--r-lg); background: linear-gradient(135deg, var(--primary) 0%, #6b7181 100%); color: #fff; }
 .rd-hero h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; } .rd-hero p { margin: 0; font-size: 13px; line-height: 1.9; opacity: .92; }
 .rd-hero-ic { width: 46px; height: 46px; border-radius: 14px; background: rgba(255, 255, 255, .16); display: grid; place-items: center; } .rd-hero-ic .icon { width: 26px; height: 26px; }
 .rd-hero .btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; }
@@ -32,7 +32,7 @@
 /* درصد تطابق */
 .rd-pct { display: inline-flex; align-items: baseline; gap: 1px; padding: 3px 9px; border-radius: var(--r-pill); font-size: 12px; font-weight: 800; white-space: nowrap; }
 .rd-pct b { font-size: 13px; } .rd-pct small { font-size: 10.5px; font-weight: 600; margin-inline-start: 3px; }
-.rd-pct.is-high { background: var(--success-soft); color: #166534; } .rd-pct.is-mid { background: var(--info-soft); color: #1e40af; } .rd-pct.is-low { background: var(--accent-soft); color: #92400e; }
+.rd-pct.is-high { background: var(--success-soft); color: #166534; } .rd-pct.is-mid { background: var(--info-soft); color: #5d6270; } .rd-pct.is-low { background: var(--accent-soft); color: #92400e; }
 .rd-thumb .rd-pct { box-shadow: var(--shadow-1); }
 
 /* نتایج */

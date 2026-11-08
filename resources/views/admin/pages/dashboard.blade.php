@@ -93,8 +93,8 @@
           @endforeach
         </div>
         <div class="chart-side">
-          <div><div class="cs-n"><span data-count="{{ $revTotal }}">{{ $fa($revTotal) }}</span> <small>میلیون</small></div><div class="cs-l"><i style="background:#1b4d9e"></i> فروش اشتراک</div></div>
-          <div><div class="cs-n"><span data-count="{{ $revExtra }}">{{ $fa($revExtra) }}</span> <small>میلیون</small></div><div class="cs-l"><i style="background:#f59e0b"></i> آگهی فوری و مزایده</div></div>
+          <div><div class="cs-n"><span data-count="{{ $revTotal }}">{{ $fa($revTotal) }}</span> <small>میلیون</small></div><div class="cs-l"><i style="background:#1c1f24"></i> فروش اشتراک</div></div>
+          <div><div class="cs-n"><span data-count="{{ $revExtra }}">{{ $fa($revExtra) }}</span> <small>میلیون</small></div><div class="cs-l"><i style="background:#e5a531"></i> آگهی فوری و مزایده</div></div>
         </div>
       </div>
     </section>

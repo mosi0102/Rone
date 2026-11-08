@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\ListingData;
+use App\Support\SiteSettings;
 use Illuminate\Http\JsonResponse;
 
 class ListingController extends Controller
@@ -99,6 +100,9 @@ class ListingController extends Controller
     /** مشاهده‌ی آگهی‌ها روی نقشه (فیلتر: category، city، sale_type و همه‌ی فیلترهای فهرست) */
     public function map()
     {
+        if (! SiteSettings::mapEnabled()) {
+            return redirect()->route('listings.index', request()->query());
+        }
         $q = array_filter(request()->only(['category', 'city', 'sale_type', 'ptype', 'district', 'q', 'agency']), fn ($v) => $v !== null && $v !== '');
 
         return view('pages.listings.map', ['lf' => $this->lf(), 'query' => $q]);
@@ -111,6 +115,7 @@ class ListingController extends Controller
      */
     public function mapData()
     {
+        abort_unless(SiteSettings::mapEnabled(), 404);
         $q = array_filter(request()->query(), fn ($v) => $v !== null && $v !== '');
         $rows = $this->listingFilter($this->listingStore(), $q);
         $items = $rows->map(function ($r) {

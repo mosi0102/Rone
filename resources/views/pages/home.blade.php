@@ -49,12 +49,14 @@
     @endforeach
   </nav>
 
-  {{-- مشاهده روی نقشه --}}
+  {{-- مشاهده روی نقشه (فقط وقتی مدیر نقشه را فعال کرده) --}}
+  @if($mapEnabled)
   <a href="{{ route('listings.map') }}" class="rd-cta map-cta text-reset">
     <span class="rd-cta-ic"><x-icon name="pin" /></span>
     <div><h3>آگهی‌ها را روی نقشه ببینید</h3><p>دسته را انتخاب کنید (مثلاً اجاره مسکونی) و آگهی‌های اطراف خود یا هر محله را پیدا کنید.</p></div>
     <x-icon name="chevron-left" />
   </a>
+  @endif
 
   {{-- رادار ملک --}}
   <a href="{{ route('radar.index') }}" class="rd-cta text-reset">

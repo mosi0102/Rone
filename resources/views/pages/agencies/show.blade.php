@@ -78,7 +78,7 @@
     <div class="d-none" id="stockEmpty"><x-empty-state icon="building" title="آگهی‌ای در این دسته نیست" /></div>
     @if($isOwner)<a href="{{ route('listings.create') }}" class="btn btn-primary btn-lg w-100 mt-3"><x-icon name="plus" /> افزودن آگهی جدید</a>@endif
     <a href="{{ route('listings.index', ['agency' => $agency->id]) }}" class="soft-btn mt-3">مشاهده همه <span data-fa>{{ $agency->active_count }}</span> آگهی</a>
-    <a href="{{ route('listings.map', ['agency' => $agency->id]) }}" class="soft-btn mt-2"><x-icon name="pin" class="icon-sm" /> آگهی‌های این آژانس روی نقشه</a>
+    @if($mapEnabled)<a href="{{ route('listings.map', ['agency' => $agency->id]) }}" class="soft-btn mt-2"><x-icon name="pin" class="icon-sm" /> آگهی‌های این آژانس روی نقشه</a>@endif
 
     <div class="note-card mt-3"><span class="nc-ic"><x-icon name="phone" /></span><div><h3>تماس با آژانس</h3><p>شماره‌ی تماس آژانس در صفحه‌ی هر آگهی (پس از ورود) نمایش داده می‌شود؛ گفتگوی سایت هم در دسترس است.</p></div></div>
   </div>

@@ -13,9 +13,10 @@ class DemoAuth
 {
     public static function get(): object
     {
-        static $auth = null;
-        if ($auth) {
-            return $auth;
+        // کش برای همان درخواست (نه کل پردازه؛ در تست‌ها و Octane هر درخواست کاربر خودش را دارد)
+        $request = request();
+        if ($request->attributes->has('demo_auth')) {
+            return $request->attributes->get('demo_auth');
         }
 
         // پیش‌نمایش (?as / ?profile) فقط در حالت debug؛ در محیط واقعی نادیده گرفته می‌شود (بک‌اندکار کل این کلاس را با کاربر واقعی جایگزین کند)
@@ -34,7 +35,7 @@ class DemoAuth
 
         $agency = $as === 'agency' ? (object) ['id' => 8, 'name' => 'املاک پارسیان', 'verified' => true, 'plan_days_left' => 41, 'plan_total_days' => 90, 'plan_name' => 'اشتراک ۳ ماهه'] : null;
 
-        return $auth = (object) [
+        $auth = (object) [
             'check' => $as !== 'guest',
             'name' => $as === 'agency' ? 'ابولفضل پناهی' : 'علی محمدی',
             'phone' => '۰۹۱۲۳۴۵۶۷۸۹',
@@ -44,5 +45,8 @@ class DemoAuth
             'profile_status' => $profile,
             'verified' => $profile === 'approved',
         ];
+        $request->attributes->set('demo_auth', $auth);
+
+        return $auth;
     }
 }

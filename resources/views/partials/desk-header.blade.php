@@ -4,7 +4,7 @@
     <nav class="desk-nav" aria-label="منوی اصلی">
       <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">خانه</a>
       <a href="{{ route('listings.index') }}" class="{{ request()->routeIs('listings.*') && !request()->routeIs('listings.map') ? 'active' : '' }}">آگهی‌ها</a>
-      <a href="{{ route('listings.map') }}" class="{{ request()->routeIs('listings.map') ? 'active' : '' }}">روی نقشه</a>
+      @if($mapEnabled)<a href="{{ route('listings.map') }}" class="{{ request()->routeIs('listings.map') ? 'active' : '' }}">روی نقشه</a>@endif
       <a href="{{ route('auctions.index') }}" class="{{ request()->routeIs('auctions.*') ? 'active' : '' }}">مزایده‌ها</a>
       <a href="{{ route('agencies.index') }}" class="{{ request()->routeIs('agencies.*') ? 'active' : '' }}">مشاوران املاک</a>
       <a href="{{ route('radar.index') }}" class="{{ request()->routeIs('radar.*') ? 'active' : '' }}">رادار ملک</a>

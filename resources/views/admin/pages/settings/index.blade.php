@@ -58,6 +58,21 @@
         <div class="form-text">جمع وزن‌ها باید دقیقاً ۱۰۰٪ باشد.</div>
       </section>
 
+      {{-- نقشه: با خاموش‌شدن، نقشه و آدرس آگهی‌ها و صفحه‌ی «مشاهده روی نقشه» برای کاربران پنهان می‌شود؛ ثبت لوکیشن در فرم آگهی ادامه دارد --}}
+      <section class="card-a rise" id="s-map" style="--d:5" data-map-setting data-url="{{ route('admin.settings.map') }}">
+        <div class="card-head"><h2>نقشه</h2></div>
+        <div class="form-check form-switch d-flex align-items-center gap-2 ps-0 mb-2">
+          <input class="form-check-input ms-0 me-2" type="checkbox" role="switch" id="mapEnabled" {{ $s['map_enabled'] ? 'checked' : '' }} aria-describedby="mapHelp">
+          <label class="form-check-label fw-bold" for="mapEnabled">نمایش نقشه و آدرس آگهی‌ها به کاربران</label>
+        </div>
+        <p class="text-muted small mb-1" id="mapHelp">
+          <b data-map-state>{{ $s['map_enabled'] ? 'فعال' : 'غیرفعال' }}</b> —
+          وقتی خاموش باشد، بخش «موقعیت روی نقشه» و آدرس در صفحه‌ی آگهی، صفحه‌ی «مشاهده روی نقشه» و همه‌ی دکمه‌های آن پنهان می‌شوند.
+          مشاوران املاک همچنان هنگام ثبت آگهی، موقعیت و آدرس را وارد می‌کنند تا با روشن‌کردن دوباره، بلافاصله نمایش داده شوند.
+        </p>
+        <p class="text-muted small mb-0">این تنظیم بلافاصله ذخیره می‌شود و به دکمه‌ی «ذخیره‌ی تغییرات» نیاز ندارد.</p>
+      </section>
+
       <section class="card-a rise" id="s-payout" style="--d:5">
         <div class="card-head"><h2>برداشت مشاوران املاک</h2></div>
         <div class="row g-3">
@@ -71,7 +86,7 @@
       <section class="card-a rise" style="--d:2">
         <div class="card-head"><h2>بخش‌ها</h2></div>
         <nav class="set-nav" aria-label="بخش‌های تنظیمات">
-          <a href="#s-auction">مزایده</a><a href="#s-pricing">اشتراک و هزینه‌ها</a><a href="#s-matching">تطابق درخواست‌ها</a><a href="#s-payout">برداشت</a>
+          <a href="#s-auction">مزایده</a><a href="#s-pricing">اشتراک و هزینه‌ها</a><a href="#s-matching">تطابق درخواست‌ها</a><a href="#s-map">نقشه</a><a href="#s-payout">برداشت</a>
         </nav>
       </section>
     </aside>

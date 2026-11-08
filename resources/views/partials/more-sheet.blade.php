@@ -29,7 +29,7 @@
         <a href="{{ route('favorites') }}"><span class="mg-ic"><x-icon name="bookmark" /></span>نشان‌شده‌ها</a>
         <a href="{{ route('notifications') }}"><span class="mg-ic"><x-icon name="bell" /></span>اعلان‌ها</a>
         <a href="{{ route('listings.index') }}"><span class="mg-ic"><x-icon name="building" /></span>همه آگهی‌ها</a>
-        <a href="{{ route('listings.map') }}"><span class="mg-ic"><x-icon name="pin" /></span>روی نقشه</a>
+        @if($mapEnabled)<a href="{{ route('listings.map') }}"><span class="mg-ic"><x-icon name="pin" /></span>روی نقشه</a>@endif
         @if($auth->is_agency)
           <p class="more-sec">آژانس</p>
           <a href="{{ route('panel') }}"><span class="mg-ic"><x-icon name="layout" /></span>پنل آژانس</a>
@@ -46,7 +46,7 @@
         <a href="{{ route('agency.join') }}"><span class="mg-ic"><x-icon name="store" /></span>ثبت‌نام آژانس</a>
         <a href="{{ route('radar.index') }}"><span class="mg-ic"><x-icon name="sparkles" /></span>رادار ملک</a>
         <a href="{{ route('listings.index') }}"><span class="mg-ic"><x-icon name="building" /></span>همه آگهی‌ها</a>
-        <a href="{{ route('listings.map') }}"><span class="mg-ic"><x-icon name="pin" /></span>روی نقشه</a>
+        @if($mapEnabled)<a href="{{ route('listings.map') }}"><span class="mg-ic"><x-icon name="pin" /></span>روی نقشه</a>@endif
       @endif
       <a href="{{ route('help') }}"><span class="mg-ic"><x-icon name="help" /></span>راهنما</a>
       @if($auth->check && !$auth->is_agency)

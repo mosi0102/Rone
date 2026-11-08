@@ -41,3 +41,21 @@
   $('.set-nav a').on('click', function (e) { var t = document.querySelector($(this).attr('href')); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   refresh();
 })(jQuery);
+
+/* ---------- نقشه: روشن/خاموش با ذخیره‌ی فوری (POST /admin/settings/map) ---------- */
+(function ($) {
+  'use strict';
+  var $box = $('[data-map-setting]'); if (!$box.length) return;
+  $box.find('#mapEnabled').on('change', function () {
+    var $sw = $(this), on = $sw.prop('checked');
+    $sw.prop('disabled', true);
+    $.ajax({ url: $box.data('url'), method: 'POST', dataType: 'json', data: { enabled: on ? 1 : 0 },
+      headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'), 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json' } })
+      .done(function (r) {
+        $box.find('[data-map-state]').text(r.enabled ? 'فعال' : 'غیرفعال');
+        Admin.toast(r.enabled ? 'نقشه برای کاربران فعال شد' : 'نقشه برای کاربران غیرفعال شد', 'success');
+      })
+      .fail(function () { $sw.prop('checked', !on); Admin.toast('ذخیره نشد؛ دوباره تلاش کنید', 'error'); })
+      .always(function () { $sw.prop('disabled', false); });
+  });
+})(jQuery);

@@ -31,7 +31,7 @@
 
     <div class="ls-bar" data-lb-region="bar">
       <a href="{{ $filters_url }}" class="ls-filter-btn d-lg-none" data-lb-open-filters><x-icon name="sliders" /> فیلترها @if($filter_count)<span class="cnt" data-fa>{{ $filter_count }}</span>@endif</a>
-      <a href="{{ route('listings.map', array_intersect_key($query, array_flip(['category', 'city', 'sale_type', 'ptype', 'district', 'q']))) }}" class="ls-filter-btn ls-map-btn" aria-label="مشاهده روی نقشه"><x-icon name="pin" /> <span class="d-none d-sm-inline">نقشه</span></a>
+      @if($mapEnabled)<a href="{{ route('listings.map', array_intersect_key($query, array_flip(['category', 'city', 'sale_type', 'ptype', 'district', 'q']))) }}" class="ls-filter-btn ls-map-btn" aria-label="مشاهده روی نقشه"><x-icon name="pin" /> <span class="d-none d-sm-inline">نقشه</span></a>@endif
       <label class="ls-sort">
         <span class="visually-hidden">مرتب‌سازی</span>
         <select class="lb-sort" id="sortSel">
